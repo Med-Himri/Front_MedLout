@@ -2,19 +2,11 @@
 
 import { Component, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { hasWebGL } from "./webgl";
 
 // Three.js is loaded only in the browser, after the page is shown, so it
 // never slows the first paint or the server render.
 const CarScene = dynamic(() => import("./CarScene"), { ssr: false, loading: () => null });
-
-function hasWebGL() {
-  try {
-    const c = document.createElement("canvas");
-    return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
-  } catch {
-    return false;
-  }
-}
 
 // If the 3D scene fails on a device, the hero simply shows without it.
 class Boundary extends Component {

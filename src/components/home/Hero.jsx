@@ -100,9 +100,18 @@ export function Hero() {
         <div className="relative h-[300px] sm:h-[400px] lg:h-[600px] -mx-6 lg:mx-0">
           <div className="absolute inset-0 bg-[radial-gradient(closest-side,rgba(18,18,18,0.92),rgba(18,18,18,0.6)_60%,transparent)]" />
           <Car3D />
-          <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] font-bold uppercase tracking-widest text-[#F4F4F5]/50">
+          <p className="pointer-events-none absolute bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold uppercase tracking-widest text-[#F4F4F5]/50">
             Glissez pour faire tourner
           </p>
+          {/* Credit required by the 3D model's licence (CC BY 4.0) */}
+          <a
+            href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] text-[#F4F4F5]/35 hover:text-[#F4F4F5]/70"
+          >
+            Modèle 3D : Car Concept, E. Chadwick, CC BY 4.0
+          </a>
         </div>
       </div>
     </section>
