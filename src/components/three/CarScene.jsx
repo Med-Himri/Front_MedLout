@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { useLoader } from "@react-three/fiber";
 
 const RED = "#C41E3A";
 
@@ -183,6 +186,76 @@ function Car({ spin }) {
   );
 }
 
+// The real car model (public/models/car.glb): a concept car, CC BY 4.0, cleaned
+// of logos and compressed. It is scaled to the turntable and set on the floor.
+const CAR_URL = "/models/car.glb";
+const CAR_LENGTH = 4.6;
+
+function RealCar({ onReady }) {
+  const gltf = useLoader(GLTFLoader, CAR_URL, (loader) => loader.setMeshoptDecoder(MeshoptDecoder));
+  const glow = useGlowTexture();
+  const glowRef = useRef(null);
+
+  const model = useMemo(() => {
+    const scene = gltf.scene;
+    scene.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      }
+    });
+    // Point the car's length along x, scale it to the turntable, sit it on y = 0.
+    const box = new THREE.Box3().setFromObject(scene);
+    const size = box.getSize(new THREE.Vector3());
+    const wrap = new THREE.Group();
+    const inner = new THREE.Group();
+    inner.add(scene);
+    if (size.z > size.x) inner.rotation.y = Math.PI / 2;
+    wrap.add(inner);
+    const s = CAR_LENGTH / Math.max(size.x, size.z);
+    wrap.scale.setScalar(s);
+    const b2 = new THREE.Box3().setFromObject(wrap);
+    const c = b2.getCenter(new THREE.Vector3());
+    wrap.position.set(-c.x, -b2.min.y, -c.z);
+    return wrap;
+  }, [gltf]);
+
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
+  useEffect(() => () => glow.dispose(), [glow]);
+  useFrame(({ clock }) => {
+    if (glowRef.current) glowRef.current.opacity = 0.75 + Math.sin(clock.elapsedTime * 2.2) * 0.15;
+  });
+
+  return (
+    <group position={[0, 0.02, 0]}>
+      <primitive object={model} />
+      {/* LED underglow */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]} scale={[5.8, 2.9, 1]}>
+        <planeGeometry />
+        <meshBasicMaterial ref={glowRef} map={glow} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+      </mesh>
+      <pointLight position={[0, 0.2, 0]} color="#ff2a46" intensity={6} distance={4} decay={2} />
+    </group>
+  );
+}
+
+// If the model cannot be loaded, the simple car drawn in code is shown instead.
+class ModelBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(err) {
+    console.warn("Modèle 3D de la voiture indisponible :", err);
+    this.props.onFail?.();
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
 // Dark turntable with a grid and a red neon edge.
 function Stage() {
   const grid = useMemo(() => {
@@ -280,6 +353,7 @@ export default function CarScene() {
   const [inView, setInView] = useState(true);
   const [still] = useState(reducedMotion);
   const spin = useRef(still ? 0 : 3);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const el = wrap.current;
@@ -320,9 +394,20 @@ export default function CarScene() {
         />
         <spotLight position={[-6, 5, -4]} angle={0.5} penumbra={0.8} intensity={40} color="#ff3a55" />
         <Stage />
-        <Car spin={spin} />
+        <ModelBoundary fallback={<Car spin={spin} />} onFail={() => setLoaded(true)}>
+          <Suspense fallback={null}>
+            <RealCar onReady={() => setLoaded(true)} />
+          </Suspense>
+        </ModelBoundary>
         {!still && <Sparks />}
       </Canvas>
+      {!loaded && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-[#F4F4F5]/60 animate-pulse">
+            Chargement de la voiture 3D…
+          </span>
+        </div>
+      )}
     </div>
   );
 }

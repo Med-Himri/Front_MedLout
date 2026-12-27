@@ -14,7 +14,7 @@ export function TiltCard({ children, className = "", max = 10, glare = true }) {
 
   const onMove = (e) => {
     const el = ref.current;
-    if (!el || !canTilt()) return;
+    if (!el || !max || !canTilt()) return;
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width;
     const y = (e.clientY - r.top) / r.height;
