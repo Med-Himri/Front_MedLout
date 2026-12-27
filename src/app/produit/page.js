@@ -6,6 +6,7 @@ import { SlidersHorizontal, Package } from "lucide-react";
 import { getUniformThumbnail } from "@/utils/cloudinaryImage";
 import { SITE_URL } from "@/lib/site";
 import { CATEGORIES, categoryBySlug, categoryOf } from "@/lib/categories";
+import { TiltCard } from "@/components/TiltCard";
 
 export const metadata = {
   title: "Boutique — Tous Nos Accessoires",
@@ -145,10 +146,10 @@ export default async function ProductListPage({ searchParams }) {
                 {products.map((product) => {
                   const hasDiscount = product.discountPrice && product.discountPrice < product.price;
                   return (
+                    <TiltCard key={product._id} max={9} className="rounded-xl h-full">
                     <Link
-                      key={product._id}
                       href={`/produit/${product.slug}`}
-                      className="group block bg-[#1E1E1E] border border-[#2A2A2A] rounded-xl overflow-hidden transition-all duration-200 hover:border-[#C41E3A]/50 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.4)]"
+                      className="group block h-full bg-[#1E1E1E] border border-[#2A2A2A] rounded-xl overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-[#C41E3A]/50 hover:shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
                     >
                       <div className="relative aspect-square bg-[#F4F4F5]">
                         {product.mainImage?.url ? (
@@ -189,6 +190,7 @@ export default async function ProductListPage({ searchParams }) {
                         </div>
                       </div>
                     </Link>
+                    </TiltCard>
                   );
                 })}
               </div>

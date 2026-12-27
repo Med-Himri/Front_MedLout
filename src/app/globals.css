@@ -107,3 +107,34 @@ body {
     font-size: 1.75rem;
   }
 }
+/* ── 3D tilt (TiltCard): the card leans toward the mouse with a soft light ── */
+.ma-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.ma-tilt-glare::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--go, 0);
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.16),
+    transparent 55%
+  );
+}
+/* Lifts a child off the tilted card, for a little depth */
+.ma-tilt .ma-pop {
+  transform: translateZ(28px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-tilt {
+    transition: none;
+    transform: none !important;
+  }
+}

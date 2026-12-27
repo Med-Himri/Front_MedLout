@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Package } from "lucide-react";
 import { getUniformThumbnail } from "@/utils/cloudinaryImage";
+import { TiltCard } from "@/components/TiltCard";
 
 export default function ProductGallery({ mainImage, gallery = [], title }) {
   // All available images: the main one first, then the gallery photos.
@@ -16,6 +17,7 @@ export default function ProductGallery({ mainImage, gallery = [], title }) {
 
   return (
     <div>
+      <TiltCard max={7} className="rounded-2xl">
       <div className="relative aspect-square bg-[#F4F4F5] rounded-2xl border border-[#2A2A2A] overflow-hidden shadow-2xl">
         {selectedUrl ? (
           <Image
@@ -30,6 +32,7 @@ export default function ProductGallery({ mainImage, gallery = [], title }) {
           <Package className="absolute inset-0 m-auto text-[#B4B4B4]" size={64} />
         )}
       </div>
+      </TiltCard>
 
       {allImages.length > 1 && (
         <div className="flex gap-3 mt-4">
