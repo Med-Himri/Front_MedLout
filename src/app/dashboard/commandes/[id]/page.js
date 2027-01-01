@@ -1,7 +1,7 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
-import Image from "next/image";
+import { ProductImage } from "@/components/product/ProductImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
@@ -104,7 +104,7 @@ export default function OrderDetailPage({ params }) {
                     <div className="flex items-center gap-3">
                       <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md border border-[#B4B4B4]/30 bg-[#F4F4F5]">
                         {item.image ? (
-                          <Image src={item.image} alt={item.title} fill sizes="48px" className="object-contain p-1" />
+                          <ProductImage src={item.image} alt={item.title} fill sizes="48px" className="object-contain p-1" />
                         ) : (
                           <Package className="m-auto mt-3 text-[#B4B4B4]" size={20} />
                         )}

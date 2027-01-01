@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import { ProductImage } from "@/components/product/ProductImage";
 import dynamic from "next/dynamic";
 import { Box, Package } from "lucide-react";
 import { getUniformThumbnail } from "@/utils/cloudinaryImage";
@@ -38,7 +38,7 @@ export default function ProductGallery({ mainImage, gallery = [], title }) {
             <ProductBoxScene imageUrl={selectedUrl ? getUniformThumbnail(selectedUrl, 1024) : null} title={title} />
           </div>
         ) : selectedUrl ? (
-          <Image
+          <ProductImage
             src={getUniformThumbnail(selectedUrl, 1200)}
             alt={title}
             fill
@@ -78,7 +78,7 @@ export default function ProductGallery({ mainImage, gallery = [], title }) {
                   isActive ? "border-[#C41E3A] border-2" : "border-[#2A2A2A] hover:border-[#C41E3A]/60"
                 }`}
               >
-                <Image
+                <ProductImage
                   src={getUniformThumbnail(img.url, 300)}
                   alt={`Vue ${i + 1}`}
                   fill

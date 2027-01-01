@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import { ProductImage } from "@/components/product/ProductImage";
 import Link from "next/link";
 import { Menu, X, ShoppingCart, Trash2, ArrowRight, Package } from "lucide-react";
 import { useSelector, useDispatch } from "react-redux";
@@ -116,7 +117,7 @@ export function Header() {
                             <div key={item.id} className="flex gap-3 p-2.5 hover:bg-[#262626] rounded-lg transition-all group">
                               <div className="relative w-14 h-14 rounded-lg overflow-hidden border border-[#2A2A2A] bg-[#F4F4F5] flex-shrink-0">
                                 {item.image ? (
-                                  <Image src={item.image} alt={item.title} fill sizes="56px" className="object-contain p-1" />
+                                  <ProductImage src={item.image} alt={item.title} fill sizes="56px" className="object-contain p-1" />
                                 ) : (
                                   <Package className="absolute inset-0 m-auto text-[#B4B4B4]" size={20} />
                                 )}

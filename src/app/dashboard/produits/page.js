@@ -2,7 +2,7 @@
 
 import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { ProductImage } from "@/components/product/ProductImage";
 import { useSearchParams } from "next/navigation";
 import { toast } from "react-toastify";
 import { Package } from "lucide-react";
@@ -140,7 +140,7 @@ function Products() {
                           <div className="flex items-center gap-3">
                             <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md border border-[#B4B4B4]/30 bg-[#F4F4F5]">
                               {p.mainImage?.url ? (
-                                <Image src={p.mainImage.url} alt="" fill sizes="44px" className="object-contain p-1" />
+                                <ProductImage src={p.mainImage.url} alt="" fill sizes="44px" className="object-contain p-1" />
                               ) : (
                                 <Package className="m-auto mt-3 text-[#B4B4B4]" size={18} />
                               )}

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ProductImage } from "@/components/product/ProductImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSelector, useDispatch } from "react-redux";
@@ -58,7 +58,7 @@ export default function CartPage() {
                 <div key={item.id} className="bg-[#1E1E1E] rounded-xl p-6 flex flex-col sm:flex-row gap-6 border border-[#2A2A2A]">
                   <div className="relative w-full sm:w-32 h-32 rounded-lg overflow-hidden bg-[#F4F4F5] shrink-0">
                     {item.image ? (
-                      <Image src={item.image} alt={item.title} fill sizes="128px" className="object-contain p-3" />
+                      <ProductImage src={item.image} alt={item.title} fill sizes="128px" className="object-contain p-3" />
                     ) : (
                       <Package className="absolute inset-0 m-auto text-[#B4B4B4]" size={32} />
                     )}

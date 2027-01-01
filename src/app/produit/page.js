@@ -1,7 +1,7 @@
 import { Header } from "@/components/home/Header";
 import { Footer } from "@/components/home/Footer";
 import Link from "next/link";
-import Image from "next/image";
+import { ProductImage } from "@/components/product/ProductImage";
 import { SlidersHorizontal, Package } from "lucide-react";
 import { getUniformThumbnail } from "@/utils/cloudinaryImage";
 import { SITE_URL } from "@/lib/site";
@@ -153,7 +153,7 @@ export default async function ProductListPage({ searchParams }) {
                     >
                       <div className="relative aspect-square bg-[#F4F4F5]">
                         {product.mainImage?.url ? (
-                          <Image
+                          <ProductImage
                             src={getUniformThumbnail(product.mainImage.url)}
                             alt={product.title}
                             fill
